@@ -1,4 +1,4 @@
-import { ApiError } from "../utils/errorHandler";
+import { ApiError } from "../utils/errorHandler.js";
 
 export async function fetchProducts(): Promise<any[]> {
     try {
@@ -11,9 +11,9 @@ export async function fetchProducts(): Promise<any[]> {
             );
         }
 
-        const data = await response.json();
+        const result = await response.json() as { products: any[] };
 
-        return data.products;
+        return result.products;
 
     } catch (error) {
         throw error;
